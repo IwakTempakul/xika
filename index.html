@@ -53,8 +53,8 @@ body.shake #app{animation:sh .8s}
 @keyframes fl{0%{opacity:.95}12%{opacity:.7}100%{opacity:0}}
 @keyframes sh{0%,100%{transform:none}8%{transform:translate(-22px,14px) rotate(-2deg)}20%{transform:translate(20px,-16px) rotate(2deg)}35%{transform:translate(-16px,-10px) rotate(-1deg)}50%{transform:translate(12px,12px)}65%{transform:translate(-8px,6px)}80%{transform:translate(5px,-3px)}}
 .ld{width:78%;max-width:300px}.ld .bar{margin:0 0 8px}
-.bt{display:inline-block;animation:beat 1s ease-in-out infinite;transform-origin:center}@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.35)}30%{transform:scale(1)}45%{transform:scale(1.25)}60%{transform:scale(1)}}
 .hrn{font-size:13px;font-style:italic;margin-top:-8px}
+.bt{display:inline-block;width:18px;height:18px;vertical-align:-3px;fill:#ff5fa2;filter:drop-shadow(0 0 4px #ff5fa288);animation:beat 1s ease-in-out infinite}@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.35)}30%{transform:scale(1)}45%{transform:scale(1.25)}60%{transform:scale(1)}}
 .dedi{font-size:14px;line-height:1.5}.dedi b{color:var(--acc)}
 .tap{color:var(--acc);font-weight:800;font-size:19px;letter-spacing:1px;visibility:hidden;animation:bl 1.2s infinite}.tap.on{visibility:visible}
 @keyframes bl{50%{opacity:.25}}
@@ -70,7 +70,7 @@ body.shake #app{animation:sh .8s}
 <div class="ld"><div class="bar"><i id="lp"></i></div><p class="sub" id="lt">Memuat suara 0 / 4</p></div>
 <div class="tap" id="tap">KETUK DI MANA SAJA</div>
 <p class="sub hrn">(Herani Bapaknya)</p>
-<p class="sub dedi">Spesial dipersembahkan untuk<br><b>kelas XI Kimia Analisis</b><br>yang paling hihu <span class="bt">💗</span></p>
+<p class="sub dedi">Spesial dipersembahkan untuk<br><b>kelas XI Kimia Analisis</b><br>yang paling hihu <svg class="bt" viewBox="0 0 24 24"><use href="#hr"/></svg></p>
 </section>
 <section id="start" class="screen center">
 <div class="hearts big"><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg></div>
