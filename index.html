@@ -152,14 +152,14 @@ $('#splash').onclick=()=>{if(!ready)return;unlock();show('start')};
 const cv=$('#fx'),cx=cv.getContext('2d'),ck=$('#ck'),kx=ck.getContext('2d');
 let W,H,ps=[],run=false,cracks=[],cprog=1,crun=false;
 const R=(a,b)=>a+Math.random()*(b-a);
-function fit(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;[cv,ck].forEach(c=>{c.width=W*r;c.height=H*r});cx.setTransform(r,0,0,r,0,0);kx.setTransform(r,0,0,r,0,0);drawCracks()}
+function fit(){const r=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W;cv.height=H;ck.width=W*r;ck.height=H*r;cx.setTransform(1,0,0,1,0,0);kx.setTransform(r,0,0,r,0,0);drawCracks()}
 addEventListener('resize',fit);fit();
 function boom(x,y){
-  for(let k=0;k<14;k++)ps.push({t:'smoke',x:x+R(-25,25),y:y+R(-25,25),vx:R(-2.5,2.5),vy:-R(.5,2.2),r:R(20,40),g:R(1.5,2.2),l:1.2,d:R(.006,.011)});
-  for(let k=0;k<16;k++){const a=R(0,6.283),s=R(4,13);ps.push({t:'deb',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,r:R(3,8),a:0,va:R(-.4,.4),l:1,d:R(.008,.014)})}
-  for(let k=0;k<7;k++){const a=R(0,6.283),s=R(1,5);ps.push({t:'fire',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,r:R(25,55),g:R(2,4),l:1,d:R(.02,.035)})}
+  for(let k=0;k<8;k++)ps.push({t:'smoke',x:x+R(-25,25),y:y+R(-25,25),vx:R(-2.5,2.5),vy:-R(.5,2.2),r:R(20,40),g:R(1.5,2.2),l:1.2,d:R(.006,.011)});
+  for(let k=0;k<10;k++){const a=R(0,6.283),s=R(4,13);ps.push({t:'deb',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,r:R(3,8),a:0,va:R(-.4,.4),l:1,d:R(.008,.014)})}
+  for(let k=0;k<5;k++){const a=R(0,6.283),s=R(1,5);ps.push({t:'fire',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,r:R(25,55),g:R(2,4),l:1,d:R(.02,.035)})}
   ps.push({t:'core',x,y,r:20,g:14,l:1,d:.07});
-  for(let k=0;k<70;k++){const a=R(0,6.283),s=R(4,18);ps.push({t:'spark',x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,l:1,d:R(.015,.03)})}
+  for(let k=0;k<40;k++){const a=R(0,6.283),s=R(4,18);ps.push({t:'spark',x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,l:1,d:R(.015,.03)})}
   ps.push({t:'ring',x,y,r:10,l:1});
   if(!run){run=true;requestAnimationFrame(loop)}
 }
@@ -195,19 +195,26 @@ function crack(x,y,lv){
   for(let k=0;k<n;k++)ray(x,y,base+k*6.283/n+R(-.25,.25),len*R(.55,1.1),lv*.5+1.2,1);
   for(let k=0;k<n;k++){const A=rays[k],B=rays[(k+1)%n];
     for(let s=1;s<Math.min(A.length,B.length);s+=2)if(Math.random()<.8){const a=A[s],b=B[s];sg.push([a[0],a[1],b[0],b[1],.8,Math.hypot((a[0]+b[0])/2-x,(a[1]+b[1])/2-y)])}}
-  cracks.push({x,y,sg,md:Math.max(...sg.map(s=>s[5])),lv});
+  const pv=cracks[cracks.length-1];if(pv)advance(pv,pv.md);
+  const nc={x,y,sg,md:Math.max(...sg.map(s=>s[5])),lv,dr:-1};cracks.push(nc);glow(nc);
   cprog=0;if(!crun){crun=true;requestAnimationFrame(cloop)}
 }
-function cloop(){cprog=Math.min(1,cprog+.08);drawCracks();if(cprog<1)requestAnimationFrame(cloop);else crun=false}
+function cloop(){
+  const c=cracks[cracks.length-1];if(!c){crun=false;return}
+  cprog=Math.min(1,cprog+.08);advance(c,cprog*c.md);
+  if(cprog<1)requestAnimationFrame(cloop);else crun=false}
+function glow(c){
+  const r=c.md*.7+1,g=kx.createRadialGradient(c.x,c.y,0,c.x,c.y,r);g.addColorStop(0,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(255,255,255,0)');
+  kx.fillStyle=g;kx.fillRect(c.x-r,c.y-r,r*2,r*2)}
+function advance(c,lim){
+  if(lim<=c.dr)return;
+  kx.lineCap='round';
+  [['rgba(0,0,0,.35)',1.2,1],['rgba(255,255,255,.8)',.3,.5]].forEach(([col,add,m])=>{
+    kx.strokeStyle=col;
+    c.sg.forEach(s=>{if(s[5]<=c.dr||s[5]>lim)return;kx.lineWidth=s[4]*m+add;kx.beginPath();kx.moveTo(s[0],s[1]);kx.lineTo(s[2],s[3]);kx.stroke()});
+    if(c.dr<0){kx.fillStyle=col;kx.beginPath();kx.arc(c.x,c.y,(3+c.lv*2)*m,0,6.283);kx.fill()}});
+  c.dr=lim}
 function drawCracks(){
-  kx.clearRect(0,0,W,H);kx.lineCap='round';
-  cracks.forEach((c,ci)=>{
-    const lim=(ci===cracks.length-1?cprog:1)*c.md;
-    const g=kx.createRadialGradient(c.x,c.y,0,c.x,c.y,c.md*.7+1);g.addColorStop(0,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(255,255,255,0)');kx.fillStyle=g;kx.fillRect(0,0,W,H);
-    [['rgba(0,0,0,.35)',1.2,1],['rgba(255,255,255,.8)',.3,.5]].forEach(([col,add,m])=>{
-      kx.strokeStyle=col;
-      c.sg.forEach(s=>{if(s[5]>lim)return;kx.lineWidth=s[4]*m+add;kx.beginPath();kx.moveTo(s[0],s[1]);kx.lineTo(s[2],s[3]);kx.stroke()});
-      kx.fillStyle=col;kx.beginPath();kx.arc(c.x,c.y,(3+c.lv*2)*m,0,6.283);kx.fill()});
-  });
-}
+  kx.clearRect(0,0,W,H);
+  cracks.forEach(c=>{c.dr=-1;glow(c);advance(c,c.md)})}
 </script></body></html>
