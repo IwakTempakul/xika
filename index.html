@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuis Grammar Blast – Kelas XI</title>
+<style>
+:root{--bg1:#1b1340;--bg2:#0d0a24;--card:#271e5a;--line:#3d3290;--acc:#ffd23f;--ok:#2ecc71;--no:#ff3b4e;--tx:#fff;--mut:#b9b2ee;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg2);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+body{background:radial-gradient(120% 70% at 50% 0,var(--bg1),var(--bg2))}
+#app{height:100%;max-width:520px;margin:0 auto;position:relative}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;padding:14px 16px}
+.screen.on{display:flex}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.center{justify-content:center;align-items:center;text-align:center;gap:14px}
+h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.5px;text-shadow:0 4px 0 #0006}
+h1 span{color:var(--acc)}
+.sub{color:var(--mut);font-size:15px;margin:0;max-width:300px}
+.hearts{display:flex;gap:6px}
+.h{width:30px;height:30px;fill:var(--no);filter:drop-shadow(0 2px 0 #0006)}
+.h.lost{fill:#4a4570;animation:pop .5s}
+.big .h{width:44px;height:44px}
+.btn{background:var(--acc);color:#2a1d00;font-weight:800;font-size:19px;padding:16px 38px;border-radius:16px;box-shadow:0 6px 0 #b88a00;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #b88a00}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.score{font-weight:800;font-size:18px;color:var(--acc);min-width:84px;text-align:right}
+.cnt{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:10px;background:#0006;border-radius:9px;margin:10px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb300,var(--acc));border-radius:9px;transition:width .4s}
+#scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:10px}
+.ref{background:#0004;border:1px dashed var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45;color:#e6e2ff;max-height:30vh;overflow:auto;margin-bottom:10px}
+.ref b{display:block;color:var(--acc);font-size:11px;letter-spacing:1px;margin-bottom:4px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;font-size:19px;font-weight:700;line-height:1.35;margin-bottom:12px}
+.opts{display:grid;gap:10px}
+.o{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:56px;font-size:16px;line-height:1.3;box-shadow:0 4px 0 #0007}
+.o:active{transform:translateY(3px);box-shadow:0 1px 0 #0007}
+.o em{flex:none;width:32px;height:32px;border-radius:10px;background:var(--line);display:grid;place-items:center;font-style:normal;font-weight:800}
+.o.ok{background:#14663a;border-color:var(--ok);animation:pop .4s}
+.o.ok em{background:var(--ok);color:#06280f}
+.o.no{background:#7a1426;border-color:var(--no);animation:shk .4s}
+.o.no em{background:var(--no)}
+.locked .o:not(.ok):not(.no){opacity:.45}
+.float{position:fixed;font-weight:900;font-size:26px;color:var(--acc);pointer-events:none;text-shadow:0 3px 0 #0008;animation:up .9s forwards;z-index:5}
+.stars{display:flex;gap:8px}.st{width:56px;height:56px;fill:#4a4570}.st.on{fill:var(--acc);animation:pop .6s both}
+.stat{font-size:15px;color:var(--mut)}.stat b{color:var(--tx);font-size:30px;display:block}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#flash{position:fixed;inset:0;background:radial-gradient(circle at 50% 55%,#fff 0,#ffd27a 25%,#ff5a1f 60%,#7a0a0a 100%);opacity:0;pointer-events:none;z-index:8}
+#ck{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
+#flash.go{animation:fl .7s}
+body.shake #app{animation:sh .8s}
+@keyframes pop{40%{transform:scale(1.25)}}
+@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+@keyframes fl{0%{opacity:.95}12%{opacity:.7}100%{opacity:0}}
+@keyframes sh{0%,100%{transform:none}8%{transform:translate(-22px,14px) rotate(-2deg)}20%{transform:translate(20px,-16px) rotate(2deg)}35%{transform:translate(-16px,-10px) rotate(-1deg)}50%{transform:translate(12px,12px)}65%{transform:translate(-8px,6px)}80%{transform:translate(5px,-3px)}}
+.ld{width:78%;max-width:300px}.ld .bar{margin:0 0 8px}
+.tap{color:var(--acc);font-weight:800;font-size:19px;letter-spacing:1px;visibility:hidden;animation:bl 1.2s infinite}.tap.on{visibility:visible}
+@keyframes bl{50%{opacity:.25}}
+@media(max-height:640px){.q{font-size:17px;padding:12px}.o{min-height:48px;padding:8px 12px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="hr" viewBox="0 0 24 24"><path d="M12 21.4 10.6 20.1C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.6z"/></symbol>
+<symbol id="sr" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></symbol></defs></svg>
+<div id="app">
+<section id="splash" class="screen center on">
+<div class="hearts big"><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg></div>
+<h1>GRAMMAR<br><span>BLAST!</span></h1>
+<div class="ld"><div class="bar"><i id="lp"></i></div><p class="sub" id="lt">Memuat suara 0 / 4</p></div>
+<div class="tap" id="tap">KETUK DI MANA SAJA</div>
+</section>
+<section id="start" class="screen center">
+<div class="hearts big"><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg></div>
+<h1>GRAMMAR<br><span>BLAST!</span></h1>
+<p class="sub">25 soal Bahasa Inggris kelas XI. Kamu punya 5 nyawa. Salah menjawab = BOOM, nyawa berkurang!</p>
+<button class="btn" id="go">MULAI</button>
+</section>
+<section id="game" class="screen">
+<div class="top"><div class="hearts" id="hs"></div><div class="cnt" id="cn"></div><div class="score" id="sc">0</div></div>
+<div class="bar"><i id="pg"></i></div>
+<div id="scroll"><div id="ref"></div><div class="q" id="q"></div><div class="opts" id="op"></div></div>
+</section>
+<section id="end" class="screen center">
+<h1 id="et"></h1><div class="stars" id="es"></div>
+<div class="stat">Skor<b id="esc"></b></div><div class="stat" id="eb"></div>
+<button class="btn" id="again">MAIN LAGI</button>
+</section>
+</div>
+<canvas id="ck"></canvas><canvas id="fx"></canvas><div id="flash"></div>
+<script>
+const P={"p1": "Rino is a Grade XI student of Automotive Engineering at a vocational school in Samarinda. He gets up at 5.30 a.m. and has breakfast with his family. He goes to school by motorcycle and arrives at 6.45 a.m. On Mondays and Wednesdays, he practices repairing engines in the workshop. In the afternoon, he usually helps his uncle at a small garage. He does not watch television on school nights because he needs to study.", "p2": "Derawan Island is a small island in Berau Regency, East Kalimantan. It is famous for its clear blue water and white sandy beaches. Many tourists come here to snorkel and dive because the underwater scenery is beautiful. Green turtles often swim near the shore, so visitors can see them easily. The island has simple homestays and a few small restaurants that serve fresh seafood. The best way to reach it is by speedboat from the mainland.", "p3": "Mr. Hasan is my Welding teacher at a vocational school in Samarinda. He is about fifty years old and tall with broad shoulders. He has short grey hair and wears glasses. In the workshop, he always wears a blue work uniform and safety boots. Mr. Hasan is patient and friendly. He explains every step slowly, so the students understand the lesson easily. He is also very disciplined, so he never comes late to class.", "p4": "My smartphone is a gift from my parents for my birthday. It is a slim black phone with a 6.5-inch screen. The back cover is made of glass, so it looks shiny and smooth. It has a powerful battery that lasts for two days. I use it to study, to chat with my friends, and to take photos. I always keep it in a strong case because I do not want it to be scratched."};
+const Q=[{"p": null, "q": "When do we use the simple present tense?", "o": ["To describe an action that is happening at the moment of speaking", "To tell about a completed action in the past", "To talk about a plan that has just been decided", "To express habits, routines, and general truths", "To describe an action that will happen in the distant future"], "k": 3}, {"p": null, "q": "Which sentence is the correct negative form in the simple present tense?", "o": ["My brother don’t like machining practice.", "My brother doesn’t likes machining practice.", "My brother not like machining practice.", "My brother isn’t like machining practice.", "My brother doesn’t like machining practice."], "k": 4}, {"p": null, "q": "____ your mother sell vegetables at the traditional market every morning?", "o": ["Do", "Is", "Does", "Are", "Did"], "k": 2}, {"p": null, "q": "Dina ____ English at home every night.", "o": ["study", "studys", "studyes", "studing", "studies"], "k": 4}, {"p": "p1", "q": "Based on the text, what time does Rino usually arrive at school?", "o": ["At 6.45 a.m.", "At 5.30 a.m.", "At 6.15 a.m.", "At 7.00 a.m.", "At 7.30 a.m."], "k": 0}, {"p": "p1", "q": "Which statement is TRUE according to the text?", "o": ["He goes to school by bus.", "He watches television every school night.", "He works in a large factory in the afternoon.", "He practices repairing engines in the workshop on Mondays and Wednesdays.", "He has breakfast alone every morning."], "k": 3}, {"p": null, "q": "Which sentence uses the adverb of frequency correctly?", "o": ["Dedi never is late for school.", "Dedi is late never for school.", "Dedi is never late for school.", "Never Dedi is late for school.", "Dedi is late for school never."], "k": 2}, {"p": null, "q": "My parents ____ a small restaurant near the Mahakam River.", "o": ["owns", "own", "is owning", "owning", "does own"], "k": 1}, {"p": null, "q": "My teachers ____ angry when we ask questions.", "o": ["aren’t", "isn’t", "doesn’t", "don’t", "not be"], "k": 0}, {"p": null, "q": "A: What does your father do?\nB: ____", "o": ["He is repair air conditioners.", "He repair air conditioners.", "He repaired air conditioners now.", "He repairs air conditioners.", "He repairing air conditioners."], "k": 3}, {"p": null, "q": "Which time expression is commonly used with the simple present tense?", "o": ["Yesterday", "Last week", "Every morning", "Right now", "Tomorrow"], "k": 2}, {"p": null, "q": "Which sentence has a grammatical error?", "o": ["Siti cooks dinner for her family every evening.", "Our teacher don’t give us homework on Fridays.", "The bus to Balikpapan leaves at eight o’clock.", "Fajar and Reza practice drawing machine parts every day.", "Does Mr. Agus drive to school?"], "k": 1}, {"p": null, "q": "What is the social function of a descriptive text?", "o": ["To tell a sequence of events that happened in the past", "To persuade readers to buy a product", "To describe a particular person, place, animal, or thing in detail", "To explain step by step how to make something", "To report an important event to the public"], "k": 2}, {"p": null, "q": "Which of the following is a language feature of a descriptive text?", "o": ["Using the past tense to tell events in order", "Using imperative sentences to give instructions", "Using time conjunctions such as first, then, and finally", "Using adjectives to describe the characteristics of the subject", "Using the passive voice to explain a process"], "k": 3}, {"p": null, "q": "Which sentence is the identification part of a descriptive text?", "o": ["Dimas has short curly hair and dark brown eyes.", "Dimas is friendly and always helps his classmates.", "He wears a white uniform every Monday.", "Everyone likes him because he is kind.", "I would like to describe my best friend, Dimas."], "k": 4}, {"p": "p2", "q": "What is the text mainly about?", "o": ["The history of East Kalimantan", "The beauty of Derawan Island as a tourist destination", "How to dive safely in the sea", "The life of green turtles", "The cost of staying on an island"], "k": 1}, {"p": "p3", "q": "What does Mr. Hasan look like?", "o": ["He is tall and has broad shoulders, short grey hair, and glasses.", "He is short and has long black hair.", "He is thin and bald and wears a hat.", "He is young and has curly red hair.", "He is fat and has a long beard."], "k": 0}, {"p": null, "q": "The workshop is very ____. All the tools are arranged neatly and the floor is swept every day.", "o": ["dirty", "messy", "dark", "crowded", "tidy"], "k": 4}, {"p": null, "q": "My father’s motorcycle ____ a black tank and a silver exhaust.", "o": ["have", "has", "is having", "having", "are"], "k": 1}, {"p": null, "q": "Samarinda ____ a busy city. It ____ on the bank of the Mahakam River.", "o": ["are – is located", "is – are located", "be – is located", "is – is located", "is – locate"], "k": 3}, {"p": null, "q": "Which phrase has the correct order of adjectives? She has a ____ bag.", "o": ["small brown leather", "leather brown small", "brown small leather", "leather small brown", "brown leather small"], "k": 0}, {"p": null, "q": "My classroom is on the second floor. ____ has twenty-four chairs, a whiteboard, and two big windows.", "o": ["He", "She", "It", "They", "We"], "k": 2}, {"p": null, "q": "Arrange the following sentences into a good descriptive paragraph.\n(1) In addition, it has a wide seat that is comfortable for long trips.\n(2) My father’s motorcycle is a black Honda Beat.\n(3) It has a 110 cc engine and a digital speedometer.\n(4) I really like it because it is economical and easy to ride.", "o": ["2 – 1 – 3 – 4", "1 – 2 – 3 – 4", "3 – 2 – 1 – 4", "4 – 2 – 3 – 1", "2 – 3 – 1 – 4"], "k": 4}, {"p": "p4", "q": "Which statement is TRUE about the writer’s smartphone?", "o": ["It was bought with the writer’s own money.", "Its battery can last for two days.", "It has a 4.5-inch screen.", "Its back cover is made of plastic.", "The writer never uses a case for it."], "k": 1}, {"p": "p4", "q": "\"I always keep it in a strong case because I do not want it to be scratched.\"\nThe word \"it\" refers to ____.", "o": ["the battery", "the screen", "the back cover", "the smartphone", "the photo"], "k": 3}];
+const $=s=>document.querySelector(s);
+const heart=c=>'<svg class="h '+c+'"><use href="#hr"/></svg>';
+let L,list,i,lives,score,streak,right,lock;
+function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id))}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function hearts(){$('#hs').innerHTML=[0,1,2,3,4].map(n=>heart(n<lives?'':'lost')).join('')}
+function start(){stopAll();cracks=[];drawCracks();list=Q.slice();i=0;lives=5;score=0;streak=0;right=0;show('game');hearts();render()}
+function render(){
+  lock=false;const d=list[i];
+  $('#game').classList.remove('locked');
+  $('#cn').textContent=(i+1)+' / '+list.length;
+  $('#sc').textContent=score;
+  $('#pg').style.width=(i/list.length*100)+'%';
+  $('#ref').innerHTML=d.p?'<div class="ref"><b>BACAAN</b>'+P[d.p]+'</div>':'';
+  $('#q').textContent=d.q;
+  $('#op').innerHTML='';
+  d.o.forEach((t,n)=>{const b=document.createElement('button');b.className='o';b.innerHTML='<em>'+'ABCDE'[n]+'</em><span></span>';b.lastChild.textContent=t;b.onclick=()=>answer(n,b);$('#op').appendChild(b)});
+  $('#scroll').scrollTop=0;
+}
+function answer(n,b){
+  if(lock)return;lock=true;$('#game').classList.add('locked');
+  const d=list[i],bs=$('#op').children;
+  if(n===d.k){
+    b.classList.add('ok');sfx('correct');streak++;right++;
+    const g=4;score+=g;$('#sc').textContent=score;
+    pop('+'+g,b);
+    setTimeout(next,950);
+  }else{
+    b.classList.add('no');sfx('boom');bs[d.k].classList.add('ok');streak=0;lives--;hearts();
+    const r=b.getBoundingClientRect(),bx=r.left+r.width/2,by=r.top+r.height/2,wr=5-lives,lv=1+(wr-1)/2;boom(bx,by);setTimeout(()=>crack(bx,by,lv),200);
+    document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');
+    const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+    if(navigator.vibrate)try{navigator.vibrate([80,40,120])}catch(e){}
+    setTimeout(next,2300);
+  }
+}
+function next(){i++;if(lives<=0||i>=list.length)return end();render()}
+function pop(t,b){const r=b.getBoundingClientRect(),e=document.createElement('div');e.className='float';e.textContent=t;e.style.left=(r.left+r.width/2-40)+'px';e.style.top=r.top+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),900)}
+function end(){
+  const win=lives>0;sfx(win?'win':'lose');$('#pg').style.width='100%';
+  $('#et').innerHTML=win?'MISI <span style="color:var(--acc)">SELESAI!</span>':'<span style="color:var(--no)">GAME OVER</span>';
+  $('#es').innerHTML=[1,2,3].map(n=>'<svg class="st'+(win&&n<=(lives>=4?3:lives>=2?2:1)?' on':'')+'" style="animation-delay:'+n*.2+'s"><use href="#sr"/></svg>').join('');
+  $('#esc').textContent=score;
+  $('#eb').innerHTML='Benar: <b style="display:inline;font-size:18px">'+right+' dari '+list.length+'</b><br>Nyawa tersisa: '+lives;
+  show('end');
+}
+$('#go').onclick=start;$('#again').onclick=start;
+const SFX={boom:'boom.mp3',correct:'correct.mp3',lose:'Lose.mp3',win:'Win.mp3'};
+const AU={},names=Object.keys(SFX),miss=[];let ready=false,done=0;
+function tick(k,ok){const a=AU[k];if(a.fin)return;a.fin=1;a.bad=!ok;done++;if(!ok)miss.push(SFX[k]);
+  $('#lp').style.width=done/names.length*100+'%';
+  $('#lt').textContent='Memuat suara '+done+' / '+names.length;
+  if(done===names.length){ready=true;$('#lt').textContent=miss.length?'Tidak ditemukan: '+miss.join(', '):'Semua siap!';$('#tap').classList.add('on')}}
+names.forEach(k=>{const a=new Audio();a.preload='auto';AU[k]=a;
+  a.addEventListener('canplaythrough',()=>tick(k,1),{once:true});
+  a.addEventListener('error',()=>tick(k,0),{once:true});
+  setTimeout(()=>tick(k,1),6000);a.src=SFX[k];a.load()});
+function sfx(k){const a=AU[k];if(!a||a.bad)return;try{a.currentTime=0;const p=a.play();if(p)p.catch(()=>{})}catch(e){}}
+function stopAll(){names.forEach(k=>{try{AU[k].pause();AU[k].currentTime=0}catch(e){}})}
+function unlock(){names.forEach(k=>{const a=AU[k];if(a.bad)return;a.muted=true;const p=a.play();if(p)p.then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})})}
+$('#splash').onclick=()=>{if(!ready)return;unlock();show('start')};
+const cv=$('#fx'),cx=cv.getContext('2d'),ck=$('#ck'),kx=ck.getContext('2d');
+let W,H,ps=[],run=false,cracks=[],cprog=1,crun=false;
+const R=(a,b)=>a+Math.random()*(b-a);
+function fit(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;[cv,ck].forEach(c=>{c.width=W*r;c.height=H*r});cx.setTransform(r,0,0,r,0,0);kx.setTransform(r,0,0,r,0,0);drawCracks()}
+addEventListener('resize',fit);fit();
+function boom(x,y){
+  for(let k=0;k<14;k++)ps.push({t:'smoke',x:x+R(-25,25),y:y+R(-25,25),vx:R(-2.5,2.5),vy:-R(.5,2.2),r:R(20,40),g:R(1.5,2.2),l:1.2,d:R(.006,.011)});
+  for(let k=0;k<16;k++){const a=R(0,6.283),s=R(4,13);ps.push({t:'deb',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,r:R(3,8),a:0,va:R(-.4,.4),l:1,d:R(.008,.014)})}
+  for(let k=0;k<7;k++){const a=R(0,6.283),s=R(1,5);ps.push({t:'fire',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,r:R(25,55),g:R(2,4),l:1,d:R(.02,.035)})}
+  ps.push({t:'core',x,y,r:20,g:14,l:1,d:.07});
+  for(let k=0;k<70;k++){const a=R(0,6.283),s=R(4,18);ps.push({t:'spark',x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,l:1,d:R(.015,.03)})}
+  ps.push({t:'ring',x,y,r:10,l:1});
+  if(!run){run=true;requestAnimationFrame(loop)}
+}
+function loop(){
+  cx.clearRect(0,0,W,H);
+  ps.forEach(p=>{
+    const t=p.t,A=Math.min(p.l,1);
+    cx.globalCompositeOperation=(t==='smoke'||t==='deb')?'source-over':'lighter';
+    if(t==='ring'){p.r+=Math.max(6,28*p.l);p.l-=.035;cx.globalAlpha=Math.max(p.l,0)*.8;cx.strokeStyle='#ffe6a0';cx.lineWidth=2+10*p.l;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.stroke()}
+    else if(t==='spark'){p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vy+=.5;p.vx*=.985;p.l-=p.d;cx.globalAlpha=Math.max(A,0);cx.strokeStyle='rgb(255,'+(50+180*A|0)+',60)';cx.lineWidth=.5+2.5*A;cx.beginPath();cx.moveTo(p.px,p.py);cx.lineTo(p.x,p.y);cx.stroke()}
+    else if(t==='deb'){p.x+=p.vx;p.y+=p.vy;p.vy+=.55;p.a+=p.va;p.l-=p.d;cx.globalAlpha=Math.max(A,0);cx.fillStyle='#2a2220';cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()}
+    else{
+      if(t!=='core'){p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy*=.96}
+      p.r+=p.g;p.l-=p.d;
+      const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r),a=Math.max(A,0);
+      if(t==='smoke'){g.addColorStop(0,'rgba(70,65,70,'+a*.55+')');g.addColorStop(1,'rgba(30,28,32,0)')}
+      else if(t==='core'){g.addColorStop(0,'rgba(255,255,255,'+a+')');g.addColorStop(.5,'rgba(255,220,120,'+a*.7+')');g.addColorStop(1,'rgba(255,120,0,0)')}
+      else{g.addColorStop(0,'rgba(255,240,180,'+a*.9+')');g.addColorStop(.35,'rgba(255,160,30,'+a*.9+')');g.addColorStop(.7,'rgba(220,50,10,'+a*.55+')');g.addColorStop(1,'rgba(120,20,0,0)')}
+      cx.globalAlpha=1;cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()
+    }
+  });
+  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
+  ps=ps.filter(p=>p.l>0);
+  if(ps.length)requestAnimationFrame(loop);else{run=false;cx.clearRect(0,0,W,H)}
+}
+function crack(x,y,lv){
+  const LN=[0,160,280,Math.hypot(W,H)*.9],f=Math.floor(lv),n=Math.round(6+lv*3),len=LN[f]+((LN[Math.min(f+1,3)]-LN[f])*(lv-f)),sg=[],rays=[],base=R(0,6.283);
+  const ray=(x0,y0,a,L,w,main)=>{let px=x0,py=y0;const pts=[],st=Math.max(2,Math.ceil(L/26));
+    for(let s=0;s<st;s++){a+=R(-.2,.2);const d=L/st*R(.7,1.3),nx=px+Math.cos(a)*d,ny=py+Math.sin(a)*d;
+      sg.push([px,py,nx,ny,w*(1-s/st*.6),Math.hypot(nx-x,ny-y)]);px=nx;py=ny;pts.push([px,py]);
+      if(s>1&&w>1.5&&Math.random()<.22)ray(px,py,a+R(-1.3,1.3),L*R(.15,.35),w*.55)}
+    if(main)rays.push(pts)};
+  for(let k=0;k<n;k++)ray(x,y,base+k*6.283/n+R(-.25,.25),len*R(.55,1.1),lv*.5+1.2,1);
+  for(let k=0;k<n;k++){const A=rays[k],B=rays[(k+1)%n];
+    for(let s=1;s<Math.min(A.length,B.length);s+=2)if(Math.random()<.8){const a=A[s],b=B[s];sg.push([a[0],a[1],b[0],b[1],.8,Math.hypot((a[0]+b[0])/2-x,(a[1]+b[1])/2-y)])}}
+  cracks.push({x,y,sg,md:Math.max(...sg.map(s=>s[5])),lv});
+  cprog=0;if(!crun){crun=true;requestAnimationFrame(cloop)}
+}
+function cloop(){cprog=Math.min(1,cprog+.08);drawCracks();if(cprog<1)requestAnimationFrame(cloop);else crun=false}
+function drawCracks(){
+  kx.clearRect(0,0,W,H);kx.lineCap='round';
+  cracks.forEach((c,ci)=>{
+    const lim=(ci===cracks.length-1?cprog:1)*c.md;
+    const g=kx.createRadialGradient(c.x,c.y,0,c.x,c.y,c.md*.7+1);g.addColorStop(0,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(255,255,255,0)');kx.fillStyle=g;kx.fillRect(0,0,W,H);
+    [['rgba(0,0,0,.35)',1.2,1],['rgba(255,255,255,.8)',.3,.5]].forEach(([col,add,m])=>{
+      kx.strokeStyle=col;
+      c.sg.forEach(s=>{if(s[5]>lim)return;kx.lineWidth=s[4]*m+add;kx.beginPath();kx.moveTo(s[0],s[1]);kx.lineTo(s[2],s[3]);kx.stroke()});
+      kx.fillStyle=col;kx.beginPath();kx.arc(c.x,c.y,(3+c.lv*2)*m,0,6.283);kx.fill()});
+  });
+}
+</script></body></html>
