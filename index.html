@@ -53,7 +53,7 @@ body.shake #app{animation:sh .8s}
 @keyframes fl{0%{opacity:.95}12%{opacity:.7}100%{opacity:0}}
 @keyframes sh{0%,100%{transform:none}8%{transform:translate(-22px,14px) rotate(-2deg)}20%{transform:translate(20px,-16px) rotate(2deg)}35%{transform:translate(-16px,-10px) rotate(-1deg)}50%{transform:translate(12px,12px)}65%{transform:translate(-8px,6px)}80%{transform:translate(5px,-3px)}}
 .ld{width:78%;max-width:300px}.ld .bar{margin:0 0 8px}
-.hrn{font-size:13px;font-style:italic;margin-top:-8px}
+.hrn{display:block;font-size:13px;font-weight:600;font-style:italic;letter-spacing:0;color:var(--mut);margin-top:4px}
 .bt{display:inline-block;width:18px;height:18px;vertical-align:-3px;fill:#ff5fa2;filter:drop-shadow(0 0 4px #ff5fa288);animation:beat 1s ease-in-out infinite}@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.35)}30%{transform:scale(1)}45%{transform:scale(1.25)}60%{transform:scale(1)}}
 .dedi{font-size:14px;line-height:1.5}.dedi b{color:var(--acc)}
 .tap{color:var(--acc);font-weight:800;font-size:19px;letter-spacing:1px;visibility:hidden;animation:bl 1.2s infinite}.tap.on{visibility:visible}
@@ -68,8 +68,7 @@ body.shake #app{animation:sh .8s}
 <div class="hearts big"><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg><svg class="h"><use href="#hr"/></svg></div>
 <h1>GRAMMAR<br><span>BLAST!</span></h1>
 <div class="ld"><div class="bar"><i id="lp"></i></div><p class="sub" id="lt">Memuat suara 0 / 4</p></div>
-<div class="tap" id="tap">KETUK DI MANA SAJA</div>
-<p class="sub hrn">(Herani Bapaknya)</p>
+<div class="tap" id="tap">KETUK DI MANA SAJA<span class="hrn">(Herani Bapaknya)</span></div>
 <p class="sub dedi">Spesial dipersembahkan untuk<br><b>kelas XI Kimia Analisis</b><br>yang paling hihu <svg class="bt" viewBox="0 0 24 24"><use href="#hr"/></svg></p>
 </section>
 <section id="start" class="screen center">
@@ -191,35 +190,30 @@ function loop(){
   if(ps.length)requestAnimationFrame(loop);else{run=false;cx.clearRect(0,0,W,H)}
 }
 function crack(x,y,lv){
-  const LN=[0,160,280,Math.hypot(W,H)*.9],f=Math.floor(lv),n=Math.round(6+lv*3),len=LN[f]+((LN[Math.min(f+1,3)]-LN[f])*(lv-f)),sg=[],rays=[],base=R(0,6.283);
+  const LN=[0,160,280,Math.hypot(W,H)*.9],f=Math.floor(lv),n=Math.round(3+lv*1.4),len=LN[f]+((LN[Math.min(f+1,3)]-LN[f])*(lv-f)),sg=[],rays=[],base=R(0,6.283);
   const ray=(x0,y0,a,L,w,main)=>{let px=x0,py=y0;const pts=[],st=Math.max(2,Math.ceil(L/26));
     for(let s=0;s<st;s++){a+=R(-.2,.2);const d=L/st*R(.7,1.3),nx=px+Math.cos(a)*d,ny=py+Math.sin(a)*d;
       sg.push([px,py,nx,ny,w*(1-s/st*.6),Math.hypot(nx-x,ny-y)]);px=nx;py=ny;pts.push([px,py]);
-      if(s>1&&w>1.5&&Math.random()<.22)ray(px,py,a+R(-1.3,1.3),L*R(.15,.35),w*.55)}
+      if(s>1&&w>.6&&Math.random()<.14)ray(px,py,a+R(-1.2,1.2),L*R(.12,.28),w*.6)}
     if(main)rays.push(pts)};
-  for(let k=0;k<n;k++)ray(x,y,base+k*6.283/n+R(-.25,.25),len*R(.55,1.1),lv*.5+1.2,1);
-  for(let k=0;k<n;k++){const A=rays[k],B=rays[(k+1)%n];
-    for(let s=1;s<Math.min(A.length,B.length);s+=2)if(Math.random()<.8){const a=A[s],b=B[s];sg.push([a[0],a[1],b[0],b[1],.8,Math.hypot((a[0]+b[0])/2-x,(a[1]+b[1])/2-y)])}}
+  for(let k=0;k<n;k++)ray(x,y,base+k*6.283/n+R(-.25,.25),len*R(.6,1.1),.7+lv*.15,1);
   const pv=cracks[cracks.length-1];if(pv)advance(pv,pv.md);
-  const nc={x,y,sg,md:Math.max(...sg.map(s=>s[5])),lv,dr:-1};cracks.push(nc);glow(nc);
+  const nc={x,y,sg,md:Math.max(...sg.map(s=>s[5])),lv,dr:-1};cracks.push(nc);
   cprog=0;if(!crun){crun=true;requestAnimationFrame(cloop)}
 }
 function cloop(){
   const c=cracks[cracks.length-1];if(!c){crun=false;return}
   cprog=Math.min(1,cprog+.08);advance(c,cprog*c.md);
   if(cprog<1)requestAnimationFrame(cloop);else crun=false}
-function glow(c){
-  const r=c.md*.7+1,g=kx.createRadialGradient(c.x,c.y,0,c.x,c.y,r);g.addColorStop(0,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(255,255,255,0)');
-  kx.fillStyle=g;kx.fillRect(c.x-r,c.y-r,r*2,r*2)}
 function advance(c,lim){
   if(lim<=c.dr)return;
   kx.lineCap='round';
-  [['rgba(0,0,0,.35)',1.2,1],['rgba(255,255,255,.8)',.3,.5]].forEach(([col,add,m])=>{
+  [['rgba(0,0,0,.28)',.5,1],['rgba(255,255,255,.65)',0,.55]].forEach(([col,add,m])=>{
     kx.strokeStyle=col;
     c.sg.forEach(s=>{if(s[5]<=c.dr||s[5]>lim)return;kx.lineWidth=s[4]*m+add;kx.beginPath();kx.moveTo(s[0],s[1]);kx.lineTo(s[2],s[3]);kx.stroke()});
-    if(c.dr<0){kx.fillStyle=col;kx.beginPath();kx.arc(c.x,c.y,(3+c.lv*2)*m,0,6.283);kx.fill()}});
+    if(c.dr<0){kx.fillStyle=col;kx.beginPath();kx.arc(c.x,c.y,(.8+c.lv*.4)*m,0,6.283);kx.fill()}});
   c.dr=lim}
 function drawCracks(){
   kx.clearRect(0,0,W,H);
-  cracks.forEach(c=>{c.dr=-1;glow(c);advance(c,c.md)})}
+  cracks.forEach(c=>{c.dr=-1;advance(c,c.md)})}
 </script></body></html>
